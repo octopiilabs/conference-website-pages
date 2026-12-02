@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=wordmark">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,13 +28,16 @@
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="I-DIME 2027">I-<span>DIME</span></a>
+      <a href="#top" class="brand" aria-label="I-DIME 2027"><span class="wordmark-initial">I</span><span class="wordmark-gradient">-DIME</span></a>
       <nav class="site-nav" aria-label="Main">
         <ul class="menu" id="menu">
           <li><a href="#about">About I-DIME</a></li>
-          <li><a href="#authors">INFORMATION FOR AUTHORS</a></li>
+          <li><a href="#areas">Submission Areas</a></li>
+          <li><a href="#streams">DIME Streams</a></li>
+          <li><a href="#authors">For Authors</a></li>
+          <li><a href="#dates">Important Dates</a></li>
+          <li><a href="#organisation">Organisation</a></li>
           <li hidden><a href="#outcomes">Projected Outcomes and benefits from I-DIME</a></li>
-          <li><a href="#dates">IMPORTANT DATES</a></li>
         </ul>
       </nav>
       <button type="button" class="theme-toggle" aria-label="Switch to light mode">
@@ -48,15 +51,15 @@
   </header>
 
   <!-- Mobile navigation -->
-  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" aria-hidden="true">
     <div class="mobile-nav-head">
-      <span class="brand">I-<span>DIME</span></span>
+      <span class="brand"><span class="wordmark-initial">I</span><span class="wordmark-gradient">-DIME</span></span>
       <button type="button" class="menu-close" aria-label="Close menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <ul class="mobile-menu"></ul>
-  </div>
+  </nav>
 
   <main id="main">
 
@@ -66,7 +69,8 @@
         <div class="hero-content">
           <span class="caption reveal">1st International Conference on</span>
           <h1 class="reveal" data-delay="100">Design, Innovation &amp; Manufacturing Education</h1>
-          <span class="caption caption-sub reveal" data-delay="200">I-DIME 2027</span>
+          <span class="caption caption-sub reveal" data-delay="200"><span class="wordmark-initial">I</span><span class="wordmark-gradient">-DIME 2027</span></span>
+          <p class="conference-theme reveal" data-delay="250">Teaching and Learning Across Design, Innovation and Manufacturing</p>
           <div class="hero-actions reveal" data-delay="300">
             <a href="#dates" class="btn-custom"><span>IMPORTANT DATES</span></a>
           </div>
@@ -78,8 +82,23 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-intro about-intro">
-          <div class="section-heading reveal"><h2>About I-DIME</h2></div>
-          <p class="about-lead reveal" data-delay="100">The International Conference on Design, Innovation, and Manufacturing Education, <span class="nowrap">I-DIME 2027</span>, aims to provide a common platform for educators teaching design, innovation and manufacturing courses to share their pedagogical approaches, first-hand experiences and experiments in teaching and learning.</p>
+          <div>
+            <div class="section-heading reveal"><h2>About I-DIME</h2></div>
+            <p class="about-lead reveal" data-delay="100">The International Conference on Design, Innovation, and Manufacturing Education, <span class="nowrap">I-DIME 2027</span>, aims to provide a common platform for educators teaching design, innovation and manufacturing courses to share their pedagogical approaches, first-hand experiences and experiments in teaching and learning.</p>
+          </div>
+          <figure class="dime-diagram reveal" data-delay="200" role="img"
+            aria-label="Venn diagram of Design, Innovation and Manufacturing. The pairwise overlaps are Design-Driven Innovation, Manufacturing Innovation, and Design for Manufacturing &amp; Product Realisation. The centre is Integrated Product Innovation &amp; Realisation.">
+            <div class="diagram-circle diagram-circle-design"></div>
+            <div class="diagram-circle diagram-circle-innovation"></div>
+            <div class="diagram-circle diagram-circle-manufacturing"></div>
+            <span class="diagram-label diagram-label-design">Design</span>
+            <span class="diagram-label diagram-label-innovation">Innovation</span>
+            <span class="diagram-label diagram-label-manufacturing">Manufacturing</span>
+            <span class="diagram-label diagram-label-design-innovation">Design-Driven<br>Innovation</span>
+            <span class="diagram-label diagram-label-design-manufacturing">Design for<br>Manufacturing &amp;<br>Product Realisation</span>
+            <span class="diagram-label diagram-label-manufacturing-innovation">Manufacturing<br>Innovation</span>
+            <span class="diagram-label diagram-label-integrated">Integrated Product<br>Innovation &amp; Realisation</span>
+          </figure>
         </div>
 
         <div class="about-body">
@@ -104,6 +123,7 @@
     <!-- Submission areas -->
     <section class="section" id="areas">
       <div class="container">
+        <div class="section-heading reveal"><h2>Submission Areas</h2></div>
         <p class="lead reveal">The submissions could belong to one or more of the areas below but not limited to it:</p>
 
         <div class="rows">
@@ -142,11 +162,12 @@
     <!-- DIME streams -->
     <section class="section" id="streams">
       <div class="container">
+        <div class="section-heading reveal"><h2>DIME Streams</h2></div>
         <p class="lead reveal">The submissions could belong to courses from any of the DIME streams or cross-cutting areas. Some of these are listed below, but not exhaustive.</p>
 
         <div class="stream-list">
           <div class="stream reveal">
-            <h2 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">DESIGN STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h2>
+            <h3 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">DESIGN STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h3>
             <ul class="topic-grid">
               <li class="topic"><h4>Product Design and Development:</h4><p>Product design, development, engineering design, design for manufacturing, mechatronics</p></li>
               <li class="topic"><h4>Design Theory and Methods:</h4><p>Elements of design, creativity methods, design evaluation and selection methods, design process models, systematic design process, studio-based approaches.</p></li>
@@ -160,7 +181,7 @@
           </div>
 
           <div class="stream reveal">
-            <h2 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">INNOVATION STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h2>
+            <h3 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">INNOVATION STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h3>
             <ul class="topic-grid">
               <li class="topic"><h4>Innovation Management:</h4><p>Managing Innovation, Strategic Innovation, Corporate Innovation</p></li>
               <li class="topic"><h4>Entrepreneurship:</h4><p>Venture Creation, New Business Models, Startup Management</p></li>
@@ -175,7 +196,7 @@
           </div>
 
           <div class="stream reveal">
-            <h2 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">MANUFACTURING STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h2>
+            <h3 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">MANUFACTURING STREAM</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h3>
             <ul class="topic-grid">
               <li class="topic"><h4>Maker Courses:</h4><p>Prototyping, Product Realisation, Embodiment Design, Digital Fabrication</p></li>
               <li class="topic"><h4>Manufacturing:</h4><p>Design for Manufacturing, Manufacturing Processes, Operations Management, Industrial Engineering, Production Systems, Materials and Manufacturing</p></li>
@@ -186,10 +207,26 @@
           </div>
 
           <div class="stream reveal">
-            <h2 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">CROSS-CUTTING STREAMS</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h2>
+            <h3 class="stream-title"><button type="button" class="stream-trigger"><span class="stream-name">CROSS-CUTTING STREAMS</span><span class="stream-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></h3>
             <ul class="topic-grid">
               <li class="topic"><h4>Design, Innovation and Manufacturing of Digital Physical Systems:</h4><p>Physical AI and Smart Products.</p></li>
               <li class="topic"><h4>Specialised domain education:</h4><p>Design of medical technologies or complex products and systems involving multiple specialisations or strict regulations for market release.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Information for authors -->
+    <section class="section section-tight" id="authors">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-heading reveal"><h2>Information for Authors</h2></div>
+          <div class="reveal" data-delay="100">
+            <h3>Author guidelines for full paper submission</h3>
+            <p>The presentations made during the NDIN Design Education Meet 2024 have been accepted as an edited book to be published by Springer under the Design Science series. The title of the book is “Design Education in India – Enabling Structured Innovation”. We invite all the presenters of NDIN DEM 2024 to submit the presentations as full papers of maximum 8 pages long. A single blind review process will be followed to ensure that goals of this curated book are met, for the benefit of the international readership. The following information contains guidelines for preparing the article.</p>
+            <ul class="statement">
+              <li>Invitation letters for international delegates with accepted papers will be issued on a rolling basis upon receipt of registration fees.</li>
             </ul>
           </div>
         </div>
@@ -236,20 +273,18 @@
           </li>
           <li class="row-item reveal">
             <span class="row-key">Conference:</span>
-            <span class="row-date">tbd</span>
+            <time class="row-date" datetime="2027-07-07">7 July 2027</time>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Information for authors -->
-    <section class="section section-tight" id="authors">
+    <!-- Organisation -->
+    <section class="section section-tight" id="organisation">
       <div class="container">
         <div class="section-intro">
-          <div class="section-heading reveal"><h2>INFORMATION FOR AUTHORS</h2></div>
-          <ul class="statement reveal" data-delay="100">
-            <li>Invitation letters for international delegates with accepted papers will be issued on a rolling basis upon receipt of registration fees.</li>
-          </ul>
+          <div class="section-heading reveal"><h2>Organisation</h2></div>
+          <p class="reveal" data-delay="100">Host institution and organising committee details are to be announced.</p>
         </div>
       </div>
     </section>
@@ -286,12 +321,15 @@
         <p class="footer-title">
           <span>1st International Conference on</span>
           <span>Design, Innovation &amp; Manufacturing Education</span>
-          <span class="accent">I-DIME 2027</span>
+          <span class="accent"><span class="wordmark-initial">I</span><span class="wordmark-gradient">-DIME 2027</span></span>
         </p>
         <ul class="footer-links">
           <li><a href="#about">About I-DIME</a></li>
-          <li><a href="#dates">IMPORTANT DATES</a></li>
-          <li><a href="#authors">INFORMATION FOR AUTHORS</a></li>
+          <li><a href="#areas">Submission Areas</a></li>
+          <li><a href="#streams">DIME Streams</a></li>
+          <li><a href="#authors">For Authors</a></li>
+          <li><a href="#dates">Important Dates</a></li>
+          <li><a href="#organisation">Organisation</a></li>
           <li hidden><a href="#outcomes">Projected Outcomes and benefits from I-DIME</a></li>
         </ul>
       </div>

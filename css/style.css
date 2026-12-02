@@ -102,6 +102,13 @@ h1, h2, h3, h4 {
 }
 
 p { margin: 0 0 1rem; }
+main p,
+.statement > li,
+.card-grid > .card,
+.stream-modal-body p {
+  text-align: justify;
+  hyphens: auto;
+}
 ul, ol { margin: 0; padding: 0; list-style: none; }
 strong { color: var(--ink); font-weight: 500; }
 .nowrap { white-space: nowrap; }
@@ -194,8 +201,6 @@ a:hover { color: var(--ink); }
   line-height: 1;
   letter-spacing: -.01em;
 }
-.brand span { color: var(--primary); }
-.brand:hover { color: var(--ink); }
 
 .menu { display: none; }
 @media (min-width: 1280px) {
@@ -322,6 +327,86 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   padding: calc(var(--header-h) + 40px) 0 60px;
 }
 .hero-content { max-width: 960px; }
+
+.dime-diagram {
+  --design-color: #ff7699;
+  --innovation-color: #ff9873;
+  --manufacturing-color: #d2a6f2;
+  position: relative;
+  container-type: inline-size;
+  justify-self: center;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 6 / 5;
+  margin: 0;
+}
+[data-theme="light"] .dime-diagram {
+  --design-color: #a91d46;
+  --innovation-color: #973419;
+  --manufacturing-color: #66398b;
+}
+.diagram-circle {
+  position: absolute;
+  width: 61%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.diagram-circle-design {
+  left: 1.5%;
+  top: 2%;
+  color: var(--design-color);
+}
+.diagram-circle-innovation {
+  right: 1.5%;
+  top: 2%;
+  color: var(--innovation-color);
+}
+.diagram-circle-manufacturing {
+  left: 19.5%;
+  bottom: 1%;
+  color: var(--manufacturing-color);
+}
+.diagram-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  color: var(--ink);
+  text-align: center;
+  font: 500 clamp(.625rem, 3cqi, .9375rem) / 1.2 system-ui, sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .23em color-mix(in srgb, var(--bg) 85%, transparent);
+}
+.diagram-label-design,
+.diagram-label-innovation,
+.diagram-label-manufacturing {
+  font-size: clamp(.75rem, 4cqi, 1.1875rem);
+  font-weight: 700;
+}
+.diagram-label-design {
+  left: 17%;
+  top: 37%;
+  color: var(--design-color);
+}
+.diagram-label-innovation {
+  left: 83%;
+  top: 37%;
+  color: var(--innovation-color);
+}
+.diagram-label-manufacturing {
+  left: 50%;
+  top: 84%;
+  color: var(--manufacturing-color);
+}
+.diagram-label-design-innovation { left: 50%; top: 19.5%; }
+.diagram-label-design-manufacturing { left: 33%; top: 63%; }
+.diagram-label-manufacturing-innovation { left: 71%; top: 63%; }
+.diagram-label-integrated {
+  left: 50%;
+  top: 48%;
+  font-weight: 700;
+}
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { min-height: auto; padding: calc(var(--header-h) + 32px) 0 56px; }
 }
@@ -331,7 +416,13 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   color: var(--ink);
   font-size: clamp(.9rem, 4.2vw, 1.05rem);
 }
-.hero .caption-sub { margin: 0 0 2.75rem; }
+.hero .caption-sub { width: fit-content; margin: 0 0 .75rem; }
+.conference-theme {
+  max-width: 42rem;
+  margin: 0 0 2.75rem;
+  color: var(--text);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+}
 @media (min-width: 768px) {
   .hero .caption { font-size: 1.6rem; }
 }
@@ -340,13 +431,36 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-size: clamp(2.1rem, 6.4vw, 5.25rem);
   line-height: 1.08;
   letter-spacing: -.02em;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   color: var(--primary);
 }
-
+.wordmark-gradient {
+  display: inline-block;
+  color: var(--primary);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .wordmark-gradient,
+  .hero h1 {
+    background-image: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.wordmark-initial {
+  color: var(--white);
+}
+[data-theme="light"] .wordmark-initial {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .09em var(--ink);
+}
+@media (forced-colors: active) {
+  .wordmark-gradient {
+    color: LinkText;
+    -webkit-text-fill-color: currentColor;
+  }
+  .hero h1 { -webkit-text-fill-color: currentColor; }
+  [data-theme="light"] .wordmark-initial { -webkit-text-stroke: 0; }
+}
 /* ---------- Sections ---------- */
 .section { padding: 4rem 0; }
 @media (min-width: 768px) { .section { padding: 6rem 0; } }
@@ -409,6 +523,8 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   background: var(--gradient);
 }
 @media (min-width: 992px) { .lead { margin-bottom: 4.5rem; } }
+.section-heading + .lead { padding-bottom: 0; }
+.section-heading + .lead::after { content: none; }
 
 /* About: lead statement + two-column body */
 .about-lead {
@@ -417,7 +533,12 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-weight: 300;
   line-height: 1.6;
 }
-.section-intro > .about-lead { max-width: 640px; }
+.about-lead { max-width: 640px; }
+.about-intro > .dime-diagram { margin: 1.5rem auto 0; }
+@media (min-width: 992px) {
+  .about-intro { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+  .about-intro > .dime-diagram { margin: 0; }
+}
 
 .about-body {
   padding-top: 3rem;
@@ -932,9 +1053,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   .footer-grid { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: start; }
 }
 .footer-title { margin: 0; color: var(--ink); line-height: 1.5; }
-.footer-title span { display: block; }
-.footer-title span:nth-child(2) { font-size: 1.15rem; font-weight: 500; }
-.footer-title .accent { margin-top: .5rem; color: var(--primary); font-weight: 500; }
+.footer-title > span { display: block; }
+.footer-title > span:nth-child(2) { font-size: 1.15rem; font-weight: 500; }
+.footer-title .accent { width: fit-content; margin-top: .5rem; color: var(--primary); font-weight: 500; }
 .footer-links li { margin-bottom: 2px; }
 .footer-links a { display: inline-block; padding: 8px 0; color: var(--ink); }
 .footer-links a:hover { color: var(--primary); }

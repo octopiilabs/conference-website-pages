@@ -48,8 +48,9 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeNav(true);
   });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth >= 1200) closeNav(false);
+  var desktopLayout = window.matchMedia('(min-width: 1280px)');
+  desktopLayout.addEventListener('change', function (e) {
+    if (e.matches) closeNav(false);
   });
 
   /* ---------- Light / dark theme ---------- */
@@ -83,16 +84,20 @@
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.menu a[href^="#"], .mobile-menu a[href^="#"]')
   );
-  // Page order. Sections between these (areas, streams, criteria) belong to "About I-DIME".
-  var sectionIds = ['about', 'dates', 'authors', 'outcomes'];
-  var sections = sectionIds
-    .map(function (id) { return document.getElementById(id); })
-    .filter(function (el) { return el && !el.hidden; });
+  var sectionIds = new Set(navLinks.map(function (link) {
+    return link.hash.slice(1);
+  }));
+  var sections = Array.prototype.filter.call(
+    document.querySelectorAll('main section[id]:not([hidden])'),
+    function (section) { return sectionIds.has(section.id); }
+  );
 
   function setActive(id) {
     navLinks.forEach(function (link) {
-      var target = link.getAttribute('href').slice(1);
-      link.parentElement.classList.toggle('active', target === id);
+      var active = link.hash === '#' + id;
+      link.parentElement.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
 
@@ -110,6 +115,7 @@
     setActive(current);
   }
   window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
   updateActive();
 
   /* ---------- Stream popup ---------- */
