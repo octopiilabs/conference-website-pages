@@ -80,15 +80,26 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Hero theme alignment ---------- */
+  /* ---------- Hero theme and artwork alignment ---------- */
+  var hero = document.querySelector('.hero');
   var innovation = document.querySelector('.hero-title-innovation');
   var conferenceThemeText = document.querySelector('.conference-theme-text');
   var wideHero = window.matchMedia('(min-width: 960px)');
 
-  function alignConferenceTheme() {
+  function alignHero() {
     var themeStyle = window.getComputedStyle(conferenceThemeText);
     var themeBounds = conferenceThemeText.getBoundingClientRect();
     var innovationBounds = innovation.getBoundingClientRect();
+    if (wideHero.matches) {
+      var heroBounds = hero.getBoundingClientRect();
+      // The first tower starts 57.5% across the 2400 × 1340 artwork.
+      var artworkWidth = Math.max(heroBounds.width, heroBounds.height * 2400 / 1340);
+      var artworkLeft = innovationBounds.right - heroBounds.left + 20 - artworkWidth * .575;
+      hero.style.setProperty('--hero-art-left', artworkLeft + 'px');
+    } else {
+      hero.style.removeProperty('--hero-art-left');
+    }
+
     if (!wideHero.matches || innovationBounds.left <= themeBounds.left ||
         themeBounds.height > parseFloat(themeStyle.lineHeight) * 1.5) {
       conferenceThemeText.style.removeProperty('--theme-scale');
@@ -101,9 +112,9 @@
   }
 
   if (innovation && conferenceThemeText) {
-    alignConferenceTheme();
-    window.addEventListener('resize', alignConferenceTheme);
-    if (document.fonts) document.fonts.ready.then(alignConferenceTheme);
+    alignHero();
+    window.addEventListener('resize', alignHero);
+    if (document.fonts) document.fonts.ready.then(alignHero);
   }
 
   /* ---------- Active menu item on scroll ---------- */

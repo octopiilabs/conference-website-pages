@@ -321,13 +321,45 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 /* ---------- Hero ---------- */
 .hero {
   --hero-title-size: clamp(2.1rem, 6.4vw, 5.25rem);
+  --hero-detail-size: max(1.9rem, calc(var(--hero-title-size) * .497));
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   min-height: max(620px, 100vh);
   min-height: max(620px, 100svh);
   padding: calc(var(--header-h) + 40px) 0 60px;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to bottom, var(--bg), transparent 20%, transparent 78%, var(--bg)),
+    linear-gradient(to right, var(--bg) max(5%, var(--hero-art-left, 0px)),
+      color-mix(in srgb, var(--bg) 96%, transparent) 36%,
+      color-mix(in srgb, var(--bg) 89%, transparent) 56%,
+      color-mix(in srgb, var(--bg) 76%, transparent) 69%,
+      color-mix(in srgb, var(--bg) 18%, transparent) 92%, transparent),
+    url("../images/cambridge-hero.webp");
+  background-position: center, center, var(--hero-art-left, 50%) center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
 .hero-content { max-width: 960px; }
+@media (max-width: 899px) {
+  .hero { padding-bottom: clamp(9rem, 30vw, 15rem); }
+  .hero::before {
+    inset: auto 0 0;
+    height: min(68%, 38rem);
+    background-image:
+      linear-gradient(to bottom, var(--bg), color-mix(in srgb, var(--bg) 87%, transparent) 40%,
+        color-mix(in srgb, var(--bg) 18%, transparent) 72%, var(--bg)),
+      url("../images/cambridge-hero.webp");
+    background-position: 68% 55%;
+  }
+}
 
 .dime-diagram {
   --design-color: #ff7699;
@@ -376,8 +408,6 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   color: var(--ink);
   text-align: center;
   font: 500 clamp(.625rem, 3cqi, .9375rem) / 1.2 system-ui, sans-serif;
-  paint-order: stroke fill;
-  -webkit-text-stroke: .23em color-mix(in srgb, var(--bg) 85%, transparent);
 }
 .diagram-label-design,
 .diagram-label-innovation,
@@ -409,7 +439,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-weight: 700;
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .hero { min-height: auto; padding: calc(var(--header-h) + 32px) 0 56px; }
+  .hero { min-height: auto; padding-top: calc(var(--header-h) + 32px); }
 }
 .hero .caption,
 .conference-date {
@@ -422,8 +452,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .conference-theme,
 .conference-date {
-  /* Match the theme’s one-line width to “Design, Innovation”. */
-  font-size: max(1.9rem, calc(var(--hero-title-size) * .497));
+  font-size: var(--hero-detail-size);
 }
 .conference-theme {
   margin: 0 0 .75rem;
@@ -447,6 +476,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .hero-venue {
   margin: 0 0 2.75rem;
+  font-size: calc(var(--hero-detail-size) - .125rem);
   text-align: left;
 }
 @media (min-width: 768px) {
@@ -460,6 +490,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   line-height: 1.08;
   letter-spacing: -.02em;
 }
+.hero-title-break { display: none; }
+@media (min-width: 960px) {
+  .hero-title-break { display: initial; }
+}
 .wordmark-gradient {
   display: inline-block;
   color: var(--primary);
@@ -471,6 +505,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+  [data-theme="light"] .hero h1 {
+    background-image: linear-gradient(to right, #bb1945, #ae2f14 70%);
   }
 }
 .wordmark-initial {
