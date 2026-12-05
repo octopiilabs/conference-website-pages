@@ -128,27 +128,12 @@
     var lastTrigger = null;
     var closeTimer = null;
 
-    // Turn each stream heading into a tile: name on top, one dot per topic + arrow below.
     Array.prototype.forEach.call(document.querySelectorAll('.stream'), function (stream) {
       var trigger = stream.querySelector('.stream-trigger');
       var list = stream.querySelector('.topic-grid');
       if (!trigger || !list) return;
       trigger.setAttribute('aria-haspopup', 'dialog');
       trigger.setAttribute('aria-controls', 'stream-modal');
-
-      var foot = document.createElement('span');
-      foot.className = 'stream-foot';
-      var dots = document.createElement('span');
-      dots.className = 'stream-dots';
-      dots.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < list.children.length; i++) {
-        var dot = document.createElement('i');
-        dot.style.setProperty('--d', i);
-        dots.appendChild(dot);
-      }
-      foot.appendChild(dots);
-      foot.appendChild(trigger.querySelector('.stream-arrow'));
-      trigger.appendChild(foot);
 
       trigger.addEventListener('click', function () { openModal(stream, trigger); });
     });

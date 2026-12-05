@@ -416,7 +416,12 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   color: var(--ink);
   font-size: clamp(.9rem, 4.2vw, 1.05rem);
 }
-.hero .caption-sub { width: fit-content; margin: 0 0 .75rem; }
+.hero .caption-sub {
+  display: block;
+  width: fit-content;
+  margin: 0 0 .75rem;
+  color: var(--ink);
+}
 .conference-theme {
   max-width: 42rem;
   margin: 0 0 2.75rem;
@@ -428,10 +433,14 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .hero h1 {
   margin-bottom: 1.75rem;
+  color: var(--primary);
+}
+.hero h1,
+.hero .caption-sub {
   font-size: clamp(2.1rem, 6.4vw, 5.25rem);
+  font-weight: 500;
   line-height: 1.08;
   letter-spacing: -.02em;
-  color: var(--primary);
 }
 .wordmark-gradient {
   display: inline-block;
@@ -702,7 +711,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--ink);
-  transition: background .4s ease, border-color .4s ease, color .4s ease, transform .4s cubic-bezier(.2, .8, .2, 1);
+  transition: background .4s ease, border-color .4s ease, color .4s ease;
 }
 .js .stream-arrow svg {
   width: 20px;
@@ -718,23 +727,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   background: var(--gradient);
   border-color: transparent;
   color: #fff;
-  transform: rotate(45deg);
 }
-
-/* Small dots: one per topic in the stream (added by JS) */
-.stream-dots { display: flex; flex-wrap: wrap; gap: 6px; }
-.stream-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: .28;
-  transition: background .3s ease, opacity .3s ease;
-  transition-delay: calc(var(--d) * 30ms);
-}
-.stream-trigger:hover .stream-dots i,
-.stream-trigger:focus-visible .stream-dots i { background: var(--primary); opacity: 1; }
-.stream-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
 
 .topic-grid {
   display: grid;
