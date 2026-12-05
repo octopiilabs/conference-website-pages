@@ -448,14 +448,13 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .hero .caption {
   display: block;
   margin-bottom: 1.25rem;
-  font-size: clamp(.9rem, 4.2vw, 1.05rem);
 }
 .conference-theme,
 .conference-date {
   font-size: var(--hero-detail-size);
 }
 .conference-theme {
-  margin: 0 0 .75rem;
+  margin: 0 0 1rem;
   color: var(--ink);
   font-family: var(--font);
   font-style: italic;
@@ -476,11 +475,15 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .hero-venue {
   margin: 0 0 2.75rem;
-  font-size: calc(var(--hero-detail-size) - .125rem);
   text-align: left;
 }
+.hero .caption,
+.hero-venue {
+  font-size: clamp(.9rem, 4.2vw, 1.05rem);
+}
 @media (min-width: 768px) {
-  .hero .caption { font-size: 1.6rem; }
+  .hero .caption,
+  .hero-venue { font-size: 1.6rem; }
 }
 .hero h1 {
   margin-bottom: 2.1875rem;
