@@ -80,6 +80,32 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Hero theme alignment ---------- */
+  var innovation = document.querySelector('.hero-title-innovation');
+  var conferenceThemeText = document.querySelector('.conference-theme-text');
+  var wideHero = window.matchMedia('(min-width: 960px)');
+
+  function alignConferenceTheme() {
+    var themeStyle = window.getComputedStyle(conferenceThemeText);
+    var themeBounds = conferenceThemeText.getBoundingClientRect();
+    var innovationBounds = innovation.getBoundingClientRect();
+    if (!wideHero.matches || innovationBounds.left <= themeBounds.left ||
+        themeBounds.height > parseFloat(themeStyle.lineHeight) * 1.5) {
+      conferenceThemeText.style.removeProperty('--theme-scale');
+      return;
+    }
+
+    var targetWidth = innovationBounds.right - themeBounds.left;
+    var naturalWidth = parseFloat(themeStyle.width);
+    conferenceThemeText.style.setProperty('--theme-scale', targetWidth / naturalWidth);
+  }
+
+  if (innovation && conferenceThemeText) {
+    alignConferenceTheme();
+    window.addEventListener('resize', alignConferenceTheme);
+    if (document.fonts) document.fonts.ready.then(alignConferenceTheme);
+  }
+
   /* ---------- Active menu item on scroll ---------- */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.menu a[href^="#"], .mobile-menu a[href^="#"]')

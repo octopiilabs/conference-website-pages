@@ -320,6 +320,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 
 /* ---------- Hero ---------- */
 .hero {
+  --hero-title-size: clamp(2.1rem, 6.4vw, 5.25rem);
   display: flex;
   align-items: center;
   min-height: max(620px, 100vh);
@@ -410,35 +411,47 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { min-height: auto; padding: calc(var(--header-h) + 32px) 0 56px; }
 }
+.hero .caption,
+.conference-date {
+  color: var(--ink);
+}
 .hero .caption {
   display: block;
   margin-bottom: 1.25rem;
-  color: var(--ink);
   font-size: clamp(.9rem, 4.2vw, 1.05rem);
 }
-.hero .caption-sub {
-  display: block;
-  width: fit-content;
-  margin: 0 0 .75rem;
-  color: var(--ink);
+.conference-theme,
+.conference-date {
+  /* Match the theme’s one-line width to “Design, Innovation”. */
+  font-size: max(1.9rem, calc(var(--hero-title-size) * .497));
 }
 .conference-theme {
-  max-width: 42rem;
-  margin: 0 0 2.75rem;
-  color: var(--text);
-  font-size: clamp(1rem, 2.2vw, 1.35rem);
-  font-weight: 500;
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  font-family: var(--font);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  hyphens: none;
+}
+.conference-theme-text {
+  display: inline-block;
+  transform: scaleX(var(--theme-scale, 1));
+  transform-origin: left center;
+  transition-property: none;
+}
+.conference-date {
+  display: block;
+  margin-bottom: 2.75rem;
 }
 @media (min-width: 768px) {
   .hero .caption { font-size: 1.6rem; }
 }
 .hero h1 {
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.1875rem;
   color: var(--primary);
-}
-.hero h1,
-.hero .caption-sub {
-  font-size: clamp(2.1rem, 6.4vw, 5.25rem);
+  font-size: var(--hero-title-size);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -.02em;
@@ -493,10 +506,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 
 .section-heading h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   position: relative;
   padding-bottom: 30px;
   margin-bottom: 1.5rem;
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
 }
 .section-heading h2::after {
   content: "";
