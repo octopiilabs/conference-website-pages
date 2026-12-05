@@ -443,7 +443,11 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .conference-date {
   display: block;
-  margin-bottom: 2.75rem;
+  margin-bottom: .5rem;
+}
+.hero-venue {
+  margin: 0 0 2.75rem;
+  text-align: left;
 }
 @media (min-width: 768px) {
   .hero .caption { font-size: 1.6rem; }
