@@ -117,6 +117,53 @@
     if (document.fonts) document.fonts.ready.then(alignHero);
   }
 
+  /* ---------- Diagram gaps ---------- */
+  var diagramRings = document.querySelector('.diagram-rings');
+  if (diagramRings) {
+    var upperRings = diagramRings.querySelector('.diagram-upper-rings');
+    var overlapLabels = diagramRings.parentElement.querySelectorAll('.diagram-overlap');
+    var integratedLabel = diagramRings.parentElement.querySelector('.diagram-label-integrated');
+    var labelTextRange = document.createRange();
+
+    function clearDiagramLabels() {
+      var frame = diagramRings.getBoundingClientRect();
+      var path = 'M0 0H' + frame.width + 'V' + frame.height + 'H0Z';
+      var upperPath = path;
+
+      overlapLabels.forEach(function (label) {
+        labelTextRange.selectNodeContents(label);
+        var bounds = labelTextRange.getBoundingClientRect();
+        var left = bounds.left - frame.left - 3;
+        var top = bounds.top - frame.top - 1;
+        var right = bounds.right - frame.left + 3;
+        var bottom = bounds.bottom - frame.top + 1;
+        var radius = 4;
+
+        // Cut only the nearby dotted strokes, with rounded ends around the text.
+        var gap = 'M' + (left + radius) + ' ' + top +
+          'H' + (right - radius) + 'Q' + right + ' ' + top + ' ' + right + ' ' + (top + radius) +
+          'V' + (bottom - radius) + 'Q' + right + ' ' + bottom + ' ' + (right - radius) + ' ' + bottom +
+          'H' + (left + radius) + 'Q' + left + ' ' + bottom + ' ' + left + ' ' + (bottom - radius) +
+          'V' + (top + radius) + 'Q' + left + ' ' + top + ' ' + (left + radius) + ' ' + top + 'Z';
+
+        if (label === integratedLabel) upperPath += gap;
+        else path += gap;
+      });
+
+      diagramRings.style.clipPath = 'path(evenodd, "' + path + '")';
+      upperRings.style.clipPath = 'path(evenodd, "' + upperPath + '")';
+    }
+
+    clearDiagramLabels();
+    if (window.ResizeObserver) {
+      var diagramObserver = new ResizeObserver(clearDiagramLabels);
+      diagramObserver.observe(diagramRings);
+      overlapLabels.forEach(function (label) { diagramObserver.observe(label); });
+    } else {
+      window.addEventListener('resize', clearDiagramLabels);
+    }
+  }
+
   /* ---------- Active menu item on scroll ---------- */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.menu a[href^="#"], .mobile-menu a[href^="#"]')
