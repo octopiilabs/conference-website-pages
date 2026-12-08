@@ -386,6 +386,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   --manufacturing-color: #66398b;
   --integrated-color: #855310;
 }
+.diagram-fills,
 .diagram-rings,
 .diagram-upper-rings {
   position: absolute;
@@ -396,6 +397,11 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   width: 56%;
   aspect-ratio: 1;
   border-radius: 50%;
+}
+.diagram-fills .diagram-circle {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+.diagram-rings .diagram-circle {
   border: 2px dotted currentColor;
 }
 .diagram-circle-design {
@@ -682,6 +688,11 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-size: .95rem;
   font-weight: 400;
   line-height: 1.75;
+}
+#venue p,
+#organisation p {
+  color: var(--ink);
+  font-weight: 400;
 }
 .about-group p:last-child { margin-bottom: 0; }
 .about-wordmark { font-weight: 700; }
