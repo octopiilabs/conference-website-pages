@@ -122,10 +122,9 @@ main .section:not(#about) p:where(:not(.streams-intro)),
 }
 @supports (text-justify: inter-character) {
   #about p,
-  main .section:not(#about) p,
+  main .section:not(#about) p:where(:not(.topic p)),
   .guidance-list > li,
-  .card-grid > .card,
-  .stream-modal-body p {
+  .card-grid > .card {
     text-align: justify;
     text-align-last: start;
     text-justify: inter-character;
