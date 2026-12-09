@@ -653,15 +653,6 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 #review-process {
   padding-block-start: calc(var(--half-section-gap) + 1rem);
 }
-@media (min-width: 992px) {
-  #review-process .section-intro {
-    --heading-rule-offset: 30px;
-    align-items: center;
-    padding-bottom: var(--heading-rule-offset);
-  }
-  #review-process-title { margin-bottom: 0; padding-bottom: 0; }
-  #review-process-title::after { bottom: calc(-1 * var(--heading-rule-offset)); }
-}
 .call-for-papers-divider {
   margin: 0 0 clamp(3rem, 5vw, 6rem);
   border: 0;
@@ -696,9 +687,13 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   height: 2px;
   background: var(--gradient);
 }
-.section-heading > h3 {
+.section-heading > h3,
+#review-process-title {
   margin-bottom: 1rem;
   font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+:is(#areas-title, #streams-title, #submissions-title, #review-process-title) {
+  color: var(--primary);
 }
 @media (min-width: 1200px) {
   .section-heading h2::after { left: -88px; }
@@ -717,7 +712,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .lead,
 .areas-copy .areas-intro,
-.about-lead {
+.about-lead,
+#review-process p,
+:is(#registration, #venue, #organisation) p {
   font-size: clamp(1.05rem, 1.7vw, 1.25rem);
 }
 .lead::after {
@@ -746,6 +743,8 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-weight: 300;
   line-height: 1.6;
 }
+#about .conference-name-accent { display: inline; }
+.about-lead .conference-name-accent { font-weight: 700; }
 .about-intro > .about-lead { max-width: 640px; margin-top: 0; }
 .about-intro > .dime-diagram { margin: 1.5rem auto 0; }
 @media (min-width: 992px) {
@@ -790,7 +789,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   color: var(--ink);
   font-weight: 400;
 }
-#organisation h3 + p + h3 { margin-top: 2rem; }
+#organisation h3 {
+  margin-top: 2rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.375rem);
+}
 .about-group p:last-child { margin-bottom: 0; }
 .about-wordmark { font-weight: 700; }
 .about-group strong { font-weight: 700; }
@@ -799,6 +801,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-style: italic;
   font-weight: 700;
 }
+.about-theme-quote { color: var(--primary); }
 /* Fade only so both columns start on the same line throughout the reveal. */
 .js .about-group.reveal { transform: none; }
 
@@ -818,11 +821,17 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .row-key {
   margin: 0;
   color: var(--ink);
-  font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.4;
 }
-@media (min-width: 768px) { .row-key { font-size: 1.35rem; } }
+.row-key,
+.row-date,
+.js .stream-title { font-size: 1.2rem; }
+@media (min-width: 768px) {
+  .row-key,
+  .row-date,
+  .js .stream-title { font-size: 1.35rem; }
+}
 .row-body { margin: 0; max-width: 680px; }
 .guidance .row-item { padding-block: 2rem; }
 .guidance p:last-child { margin-bottom: 0; }
@@ -834,11 +843,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .guidance a { text-decoration: underline; }
 .row-date {
   color: var(--primary);
-  font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.4;
 }
-@media (min-width: 768px) { .row-date { font-size: 1.5rem; } }
 
 /* ---------- Streams ---------- */
 /* Without JavaScript: headings with their topic lists underneath */
@@ -861,7 +868,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 @media (min-width: 768px) { .js .stream-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 .js .stream { margin: 0; }
 .js .stream .topic-grid { display: none; }
-.js .stream-title { height: 100%; margin: 0; font-size: clamp(1rem, 1.65vw, 1.25rem); }
+.js .stream-title { height: 100%; margin: 0; }
 .js .stream-trigger {
   position: relative;
   box-sizing: border-box;
@@ -887,7 +894,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 87, 51, .16), transparent 60%);
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 60%);
   opacity: 0;
   transition: opacity .4s ease;
 }
@@ -896,7 +903,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
-  background: var(--gradient);
+  background: var(--muted);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .5s cubic-bezier(.2, .8, .2, 1);
@@ -904,16 +911,21 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .js .stream-trigger:hover,
 .js .stream-trigger:focus-visible {
   transform: translateY(-4px);
-  border-color: rgba(255, 87, 51, .35);
+  border-color: var(--muted);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
 }
 .js .stream-trigger:hover::before,
 .js .stream-trigger:focus-visible::before { opacity: 1; }
 .js .stream-trigger:hover::after,
 .js .stream-trigger:focus-visible::after { transform: scaleX(1); }
-.js .stream-trigger:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.js .stream-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .js .stream-name { min-width: 0; line-height: 1.25; }
+.stream-name,
+.topic h5,
+.glass-card h5 {
+  color: color-mix(in srgb, var(--primary) 75%, var(--ink));
+}
 .js .stream-arrow {
   display: flex;
   align-items: center;
@@ -936,9 +948,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .js .stream-trigger:hover .stream-arrow,
 .js .stream-trigger:focus-visible .stream-arrow {
-  background: var(--gradient);
+  background: var(--ink);
   border-color: transparent;
-  color: #fff;
+  color: var(--surface);
 }
 
 .topic-grid {
@@ -958,7 +970,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   top: -1px;
   width: 40px;
   height: 1px;
-  background: var(--gradient);
+  background: var(--muted);
   transition: width .4s ease;
 }
 .topic:hover::before { width: 100%; }
@@ -1117,7 +1129,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .stream-modal.is-open .glass-card:hover {
   transform: translateY(-4px);
   background: var(--card-bg-hover);
-  border-color: var(--card-border-hover);
+  border-color: var(--muted);
   box-shadow: var(--card-shadow-hover);
   transition-delay: 0s;
 }
@@ -1128,7 +1140,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   top: 0;
   width: 32px;
   height: 2px;
-  background: var(--gradient);
+  background: var(--muted);
   transition: width .4s ease;
 }
 .glass-card:hover::before { width: calc(100% - 1.5rem); }
