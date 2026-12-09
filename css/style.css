@@ -94,7 +94,7 @@ body {
   transition: background-color .3s ease, color .3s ease;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5 {
   margin: 0 0 .5rem;
   font-family: var(--font);
   font-weight: 500;
@@ -637,6 +637,36 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 @media (min-width: 992px) { .section { padding: 8rem 0; } }
 .section-tight { padding-top: 2rem; padding-bottom: 2rem; }
 @media (min-width: 992px) { .section-tight { padding-top: 3rem; padding-bottom: 3rem; } }
+#about { padding-bottom: clamp(3rem, 5vw, 6rem); }
+#call-for-papers { padding-block: 0; }
+#call-for-papers > #areas { padding-top: .75rem; }
+:is(#submissions, #review-process, #dates) {
+  --half-section-gap: clamp(1.625rem, 3vw, 2.25rem);
+}
+#submissions,
+#review-process {
+  padding-block-end: var(--half-section-gap);
+}
+#dates {
+  padding-block-start: var(--half-section-gap);
+}
+#review-process {
+  padding-block-start: calc(var(--half-section-gap) + 1rem);
+}
+@media (min-width: 992px) {
+  #review-process .section-intro {
+    --heading-rule-offset: 30px;
+    align-items: center;
+    padding-bottom: var(--heading-rule-offset);
+  }
+  #review-process-title { margin-bottom: 0; padding-bottom: 0; }
+  #review-process-title::after { bottom: calc(-1 * var(--heading-rule-offset)); }
+}
+.call-for-papers-divider {
+  margin: 0 0 clamp(3rem, 5vw, 6rem);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 85%, var(--ink));
+}
 
 .section-intro { margin-bottom: 3.5rem; }
 .section-intro:last-child { margin-bottom: 0; }
@@ -665,6 +695,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   width: 100px;
   height: 2px;
   background: var(--gradient);
+}
+.section-heading > h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
 }
 @media (min-width: 1200px) {
   .section-heading h2::after { left: -88px; }
@@ -756,6 +790,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   color: var(--ink);
   font-weight: 400;
 }
+#organisation h3 + p + h3 { margin-top: 2rem; }
 .about-group p:last-child { margin-bottom: 0; }
 .about-wordmark { font-weight: 700; }
 .about-group strong { font-weight: 700; }
@@ -927,8 +962,8 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   transition: width .4s ease;
 }
 .topic:hover::before { width: 100%; }
-.topic h4 { margin-bottom: .75rem; font-size: 1.05rem; line-height: 1.4; }
-.topic h4:last-child { margin-bottom: 0; }
+.topic h5 { margin-bottom: .75rem; font-size: 1.05rem; line-height: 1.4; }
+.topic h5:last-child { margin-bottom: 0; }
 .topic p { margin: 0; color: var(--ink); font-size: .925rem; }
 
 /* ---------- Stream popup (glass) ---------- */
@@ -1097,8 +1132,8 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   transition: width .4s ease;
 }
 .glass-card:hover::before { width: calc(100% - 1.5rem); }
-.glass-card h4 { margin: 0 0 .375rem; font-size: 1rem; line-height: 1.45; }
-.glass-card h4:last-child { margin-bottom: 0; }
+.glass-card h5 { margin: 0 0 .375rem; font-size: 1rem; line-height: 1.45; }
+.glass-card h5:last-child { margin-bottom: 0; }
 .glass-card p { margin: 0; color: var(--ink); font-size: .9rem; line-height: 1.65; }
 
 /* Phones: bottom sheet */
@@ -1208,19 +1243,26 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   display: grid;
   gap: 2.5rem;
 }
-@media (min-width: 768px) {
-  .footer-grid { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: start; }
+@media (min-width: 992px) {
+  .footer-grid { grid-template-columns: 6fr 6fr; gap: 3rem; align-items: start; }
 }
 .footer-title { margin: 0; color: var(--ink); line-height: 1.5; }
 .footer-title > span { display: block; }
 .footer-title > span:nth-child(2),
 .footer-title .accent { font-size: 1.15rem; font-weight: 500; }
 .footer-title .accent { width: fit-content; margin-top: .5rem; color: var(--primary); }
-.footer-links li { margin-bottom: 2px; }
-.footer-links a { display: inline-block; padding: 8px 0; color: var(--ink); }
-.footer-links a:hover { color: var(--primary); }
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.75rem, 3vw, 2rem);
+  font-size: clamp(.85rem, 3.5vw, .95rem);
+  overflow-wrap: anywhere;
+}
+.footer-links a,
 .footer-group-label { display: inline-block; padding: 8px 0; color: var(--ink); }
-.footer-submenu { padding-inline-start: 1rem; }
+.footer-links a:hover { color: var(--primary); }
+.footer-group-label { font-weight: 500; }
 /* ---------- Back to top ---------- */
 .to-top {
   position: fixed;
