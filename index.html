@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2027-about-responsive-alignment">
+  <link rel="stylesheet" href="css/style.css?v=2027-guidance-alignment">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,9 +32,16 @@
       <nav class="site-nav" aria-label="Main">
         <ul class="menu" id="menu">
           <li><a href="#about">About I-DIME</a></li>
-          <li><a href="#areas">Submission Areas</a></li>
-          <li><a href="#streams">DIME Streams</a></li>
-          <li><a href="#authors">For Authors</a></li>
+          <li>
+            <details class="nav-group">
+              <summary>Call of Papers</summary>
+              <ul class="nav-submenu">
+                <li><a href="#areas">Areas of Interest</a></li>
+                <li><a href="#streams">DIME Streams</a></li>
+                <li><a href="#submissions">Submissions</a></li>
+              </ul>
+            </details>
+          </li>
           <li><a href="#dates">Important Dates</a></li>
           <li><a href="#venue">Venue</a></li>
           <li><a href="#organisation">Organisation</a></li>
@@ -225,31 +232,41 @@
       </div>
     </section>
 
-    <!-- Information for authors -->
-    <section class="section section-tight" id="authors">
+    <!-- Submissions -->
+    <section class="section section-tight" id="submissions">
       <div class="container">
-        <div class="section-intro">
-          <div class="section-heading reveal"><h2>Information for Authors</h2></div>
-          <div class="authors-copy reveal" data-delay="100">
-            <h3>Author guidelines for full paper submission</h3>
-            <p>We invite all to submit the full papers of maximum 8 pages long. A single blind review process will be followed . The following information contains guidelines for preparing the article.</p>
-            <p><strong>CMT Acknowledgement:</strong> The Microsoft CMT service will be used for managing the peer-reviewing process for this conference. This service is provided for free by Microsoft and they bear all expenses, including costs for Azure cloud services as well as for software development and support.</p>
-            <ul class="statement">
-              <li>Invitation letters for international delegates with accepted papers will be issued on a rolling basis upon receipt of registration fees.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selection criteria -->
-    <section class="section section-tight" id="criteria">
-      <div class="container">
-        <div class="section-intro">
-          <div class="section-heading reveal"><h2>SELECTION CRITERIA OF SUBMISSIONS:</h2></div>
-          <ul class="statement reveal" data-delay="100">
-            <li>One of the authors must have taught or led the module/course for at least two deliveries.</li>
-          </ul>
+        <div class="section-heading reveal"><h2>Submission Guidelines</h2></div>
+        <div class="rows guidance">
+          <article class="row-item reveal">
+            <h3 class="row-key">ABSTRACT SUBMISSION GUIDELINES.</h3>
+            <div class="row-body">
+              <p>We invite 200-word abstracts outlining the proposed contribution, including the title and 2–3 keywords. At least one author must have direct experience in planning, delivering, managing or observing teaching and learning of a relevant topic, course, or programme. This may include instructors, researchers, teaching assistants or programme organisers.</p>
+              <p>Submissions may focus on a wide range of educational formats and but limited to formal university courses or degree programmes, minor/<wbr>micro-masters programmes, online courses, training programmes, certificate programmes or summer schools. The focus is on first-hand experiences and insights into teaching, learning and programme delivery.</p>
+              <p>Authors of accepted abstracts will be notified on a rolling basis. The abstract review stage checks the relevance to the conference and DIME streams.</p>
+              <p>The conference proceedings will be published with Springer.</p>
+            </div>
+          </article>
+          <article class="row-item reveal">
+            <h3 class="row-key">FULL PAPER SUBMISSION GUIDELINES:</h3>
+            <div class="row-body">
+              <ul class="guidance-list">
+                <li>Full papers must include a title, abstract of 50 words and 2-3 keywords</li>
+                <li>The papers should provide the general context of the topic/<wbr>course/<wbr>programme including its academic context, learning goals and objectives, target students, duration and delivery mode.</li>
+                <li>The papers should be of length between 6-10 pages in the Springer Template provided below including references and annexures.</li>
+                <li>The conference proceedings will be published with Springer.</li>
+                <li>Article must be prepared in the Springer template. <a href="Instructions_SpringerNature_Word_Template.docx.pdf" download>Download Template (PDF)</a></li>
+                <li>At least 60% of the article must be written content, and remaining 40% to include figures, tables, references.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="row-item reveal">
+            <h3 class="row-key">CONFERENCE MANAGEMENT PLATFORM:</h3>
+            <p class="row-body">The abstract submission page will be available soon.</p>
+          </article>
+          <article class="row-item reveal">
+            <h3 class="row-key">REVIEW PROCESS:</h3>
+            <p class="row-body">The conference adopts a single-blind peer review process.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -292,6 +309,19 @@
       </div>
     </section>
 
+    <!-- Registration -->
+    <section class="section section-tight" id="registration">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-heading reveal"><h2>REGISTRATION INFORMATION</h2></div>
+          <div class="guidance reveal" data-delay="100">
+            <p>Registration information and platform will be available soon</p>
+            <p>Invitation letters for international delegates with accepted papers will be issued on a rolling basis upon receipt of registration fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Venue -->
     <section class="section section-tight" id="venue">
       <div class="container">
@@ -324,6 +354,18 @@
       </div>
     </section>
 
+    <!-- Acknowledgement -->
+    <section class="section section-tight" id="acknowledgement">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-heading reveal"><h2>Acknowledgement</h2></div>
+          <div class="guidance reveal" data-delay="100">
+            <p>The Microsoft CMT service will be used for managing the peer-reviewing process for this conference. This service is provided for free by Microsoft and they bear all expenses, including costs for Azure cloud services as well as for software development and support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Projected outcomes -->
     <section class="section" id="outcomes" hidden>
       <div class="container">
@@ -342,8 +384,6 @@
         <div class="vision reveal">
           <p>In the longer term, the conference is envisioned as a biennial event that will help build an international community of educators, researchers and practitioners interested in advancing research and scholarship in DIME.</p>
         </div>
-
-        <p class="proceedings reveal"><strong>Proceedings:</strong> In communication with Springer Design Science Series.</p>
       </div>
     </section>
 
@@ -360,10 +400,16 @@
         </p>
         <ul class="footer-links">
           <li><a href="#about">About I-DIME</a></li>
-          <li><a href="#areas">Submission Areas</a></li>
-          <li><a href="#streams">DIME Streams</a></li>
-          <li><a href="#authors">For Authors</a></li>
+          <li>
+            <span class="footer-group-label">Call of Papers</span>
+            <ul class="footer-submenu">
+              <li><a href="#areas">Areas of Interest</a></li>
+              <li><a href="#streams">DIME Streams</a></li>
+              <li><a href="#submissions">Submissions</a></li>
+            </ul>
+          </li>
           <li><a href="#dates">Important Dates</a></li>
+          <li><a href="#registration">Registration</a></li>
           <li><a href="#venue">Venue</a></li>
           <li><a href="#organisation">Organisation</a></li>
           <li hidden><a href="#outcomes">Projected Outcomes and benefits from I-DIME</a></li>
@@ -392,6 +438,6 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </a>
 
-  <script src="js/main.js?v=2027-diagram-lavender-ring"></script>
+  <script src="js/main.js?v=2027-call-of-papers"></script>
 </body>
 </html>

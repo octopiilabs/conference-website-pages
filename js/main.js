@@ -15,6 +15,8 @@
 
   // Reuse the desktop menu so both stay in sync.
   mobileMenu.innerHTML = desktopMenu.innerHTML;
+  var desktopCallMenu = desktopMenu.querySelector('.nav-group');
+  var mobileCallMenu = mobileMenu.querySelector('.nav-group');
 
   var backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
@@ -36,6 +38,7 @@
     body.classList.remove('nav-open');
     mobileNav.setAttribute('aria-hidden', 'true');
     toggleBtn.setAttribute('aria-expanded', 'false');
+    mobileCallMenu.open = false;
     if (returnFocus) toggleBtn.focus();
   }
 
@@ -45,12 +48,24 @@
   mobileMenu.addEventListener('click', function (e) {
     if (e.target.closest('a')) closeNav(false);
   });
+  document.addEventListener('click', function (e) {
+    if (!desktopCallMenu.contains(e.target) || e.target.closest('a')) {
+      desktopCallMenu.open = false;
+    }
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeNav(true);
+    if (e.key !== 'Escape') return;
+    if (desktopCallMenu.open) {
+      var focusInCallMenu = desktopCallMenu.contains(document.activeElement);
+      desktopCallMenu.open = false;
+      if (focusInCallMenu) desktopCallMenu.querySelector('summary').focus();
+    }
+    closeNav(true);
   });
   var desktopLayout = window.matchMedia('(min-width: 1280px)');
   desktopLayout.addEventListener('change', function (e) {
     if (e.matches) closeNav(false);
+    else desktopCallMenu.open = false;
   });
 
   /* ---------- Light / dark theme ---------- */
