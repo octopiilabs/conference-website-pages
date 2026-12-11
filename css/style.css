@@ -1251,6 +1251,28 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   border-top: 1px solid var(--line);
 }
 @media (min-width: 768px) { .site-footer { padding: 6rem 0; } }
+.footer-sponsors {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.footer-sponsors h2 { margin: 0; font-size: 1.2rem; }
+.footer-sponsor-logo {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+  aspect-ratio: 1266 / 750;
+  object-fit: contain;
+  border-radius: .375rem;
+  background: #000;
+}
+.footer-sponsor-logo-light { display: none; background: #fff; }
+[data-theme="light"] .footer-sponsor-logo-dark { display: none; }
+[data-theme="light"] .footer-sponsor-logo-light { display: block; }
 .footer-grid {
   display: grid;
   gap: 2.5rem;
