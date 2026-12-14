@@ -103,35 +103,35 @@ h1, h2, h3, h4, h5 {
 }
 
 p { margin: 0 0 1rem; }
-#about p,
-.streams-intro {
-  text-align: justify;
-  text-align-last: start;
-  hyphens: auto;
+#about p {
+  text-align: left;
+  hyphens: none;
+  overflow-wrap: normal;
   text-wrap: pretty;
 }
-main .section:not(#about) p:where(:not(.streams-intro)),
+#call-for-papers,
+#stream-modal {
+  --prose-hyphens: none;
+  hyphens: var(--prose-hyphens);
+  overflow-wrap: normal;
+}
+main .section:not(#about) p,
 .guidance-list > li,
 .card-grid > .card,
 .stream-modal-body p {
   text-align: start;
   text-align-last: start;
-  hyphens: auto;
+  hyphens: var(--prose-hyphens, auto);
   hyphenate-limit-chars: 6 3 3;
   text-wrap: pretty;
 }
 @supports (text-justify: inter-character) {
-  #about p,
-  main .section:not(#about) p:where(:not(.topic p, .submission-platform-note)),
-  .guidance-list > li,
+  main .section:not(#about) p:where(:not(#call-for-papers *, .topic p, .submission-platform-note)),
   .card-grid > .card {
     text-align: justify;
     text-align-last: start;
     text-justify: inter-character;
   }
-}
-@media (max-width: 767px) {
-  #about p { text-align: left; }
 }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 strong { color: var(--ink); font-weight: 500; }
@@ -581,20 +581,21 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   line-height: 1.45;
   text-align: left;
 }
-.hero-venue { margin: 0 0 .25rem; }
+.hero-venue { margin: 0 0 1.5rem; }
 .hero-host {
   max-width: 74ch;
   margin: 0 0 2.25rem;
   color: var(--text);
-  font-size: clamp(.8rem, 1.35vw, 1rem);
 }
 .hero .caption,
-.hero-venue {
+.hero-venue,
+.hero-host {
   font-size: clamp(.9rem, 4.2vw, 1.05rem);
 }
 @media (min-width: 768px) {
   .hero .caption,
-  .hero-venue { font-size: 1.6rem; }
+  .hero-venue,
+  .hero-host { font-size: 1.6rem; }
 }
 .hero h1 {
   margin-bottom: 2.1875rem;
@@ -603,6 +604,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -.02em;
+}
+.hero-title-space {
+  display: inline-block;
+  width: .28em;
 }
 .hero-title-break { display: none; }
 @media (min-width: 960px) {
