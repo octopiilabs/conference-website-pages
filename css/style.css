@@ -125,14 +125,6 @@ main .section:not(#about) p,
   hyphenate-limit-chars: 6 3 3;
   text-wrap: pretty;
 }
-@supports (text-justify: inter-character) {
-  main .section:not(#about) p:where(:not(#call-for-papers *, .topic p, .submission-platform-note)),
-  .card-grid > .card {
-    text-align: justify;
-    text-align-last: start;
-    text-justify: inter-character;
-  }
-}
 ul, ol { margin: 0; padding: 0; list-style: none; }
 strong { color: var(--ink); font-weight: 500; }
 .nowrap { white-space: nowrap; }
