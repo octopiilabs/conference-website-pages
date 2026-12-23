@@ -857,6 +857,44 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   line-height: 1.4;
 }
 
+/* ---------- Registration fees ---------- */
+.registration-fees {
+  width: 100%;
+  max-width: 52rem;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  font-size: clamp(.8rem, 1.55vw, 1.05rem);
+  line-height: 1.5;
+  text-align: left;
+}
+.registration-fees caption {
+  padding-bottom: .75rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  font-weight: 500;
+  text-align: left;
+}
+.registration-fees th,
+.registration-fees td {
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.registration-fees th { font-weight: 400; }
+.registration-fees th:first-child { padding-inline-end: .5rem; }
+.registration-fees th:not(:first-child),
+.registration-fees td {
+  width: 26%;
+  padding-inline-start: .5rem;
+  text-align: right;
+}
+.registration-fees td,
+.registration-fees thead span { color: var(--primary); }
+.registration-fees thead span {
+  display: block;
+  margin-top: .25rem;
+  font-weight: 400;
+}
+
 /* ---------- Streams ---------- */
 /* Without JavaScript: headings with their topic lists underneath */
 .stream { margin-bottom: 4.5rem; }
@@ -904,7 +942,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 60%);
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%);
   opacity: 0;
   transition: opacity .4s ease;
 }
@@ -913,7 +951,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
-  background: var(--muted);
+  background: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .5s cubic-bezier(.2, .8, .2, 1);
@@ -921,7 +959,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .js .stream-trigger:hover,
 .js .stream-trigger:focus-visible {
   transform: translateY(-4px);
-  border-color: var(--muted);
+  border-color: var(--primary);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
 }
 .js .stream-trigger:hover::before,
@@ -934,7 +972,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .stream-name,
 .topic h5,
 .glass-card h5 {
-  color: color-mix(in srgb, var(--primary) 75%, var(--ink));
+  color: color-mix(in srgb, var(--primary) 90%, var(--ink));
 }
 .js .stream-arrow {
   display: flex;
@@ -958,9 +996,9 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 }
 .js .stream-trigger:hover .stream-arrow,
 .js .stream-trigger:focus-visible .stream-arrow {
-  background: var(--ink);
+  background: var(--primary);
   border-color: transparent;
-  color: var(--surface);
+  color: var(--white);
 }
 
 .topic-grid {
@@ -983,7 +1021,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   background: var(--muted);
   transition: width .4s ease;
 }
-.topic:hover::before { width: 100%; }
+.topic:hover::before {
+  width: 100%;
+  background-color: var(--primary);
+}
 .topic h5 { margin-bottom: .75rem; font-size: 1.05rem; line-height: 1.4; }
 .topic h5:last-child { margin-bottom: 0; }
 .topic p { margin: 0; color: var(--ink); font-size: .925rem; }
@@ -1139,7 +1180,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 .stream-modal.is-open .glass-card:hover {
   transform: translateY(-4px);
   background: var(--card-bg-hover);
-  border-color: var(--muted);
+  border-color: var(--primary);
   box-shadow: var(--card-shadow-hover);
   transition-delay: 0s;
 }
@@ -1153,7 +1194,10 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   background: var(--muted);
   transition: width .4s ease;
 }
-.glass-card:hover::before { width: calc(100% - 1.5rem); }
+.glass-card:hover::before {
+  width: calc(100% - 1.5rem);
+  background-color: var(--primary);
+}
 .glass-card h5 { margin: 0 0 .375rem; font-size: 1rem; line-height: 1.45; }
 .glass-card h5:last-child { margin-bottom: 0; }
 .glass-card p { margin: 0; color: var(--ink); font-size: .9rem; line-height: 1.65; }
