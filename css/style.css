@@ -855,7 +855,8 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
   list-style: disc;
 }
 .guidance-list li + li { margin-top: .4rem; }
-.guidance a { text-decoration: underline; }
+.guidance a,
+.flyer-note a { text-decoration: underline; }
 .row-date {
   color: var(--primary);
   font-weight: 500;
@@ -902,12 +903,7 @@ body.modal-open .site-header { padding-right: var(--sbw, 0px); }
 
 /* ---------- Streams ---------- */
 /* Without JavaScript: headings with their topic lists underneath */
-.flyer-note { margin: 2rem 0 0; font-size: .875rem; }
-.flyer-note a {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
+.flyer-note { margin: 3rem 0 0; font-size: .875rem; }
 
 .stream { margin-bottom: 4.5rem; }
 .stream:last-child { margin-bottom: 0; }
