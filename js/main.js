@@ -18,6 +18,12 @@
   var desktopCallMenu = desktopMenu.querySelector('.nav-group');
   var mobileCallMenu = mobileMenu.querySelector('.nav-group');
 
+  [desktopCallMenu, mobileCallMenu].forEach(function (menu) {
+    menu.querySelector('summary').addEventListener('click', function () {
+      if (!menu.open) window.location.hash = 'call-for-papers';
+    });
+  });
+
   var backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
   body.appendChild(backdrop);
